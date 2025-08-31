@@ -1,0 +1,256 @@
+/* General */
+.app-container {
+  padding-left: 500px;
+  padding-bottom: 200px;
+  margin: auto;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  color: white;
+}
+
+h1, h2, p, span, small, button {
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.add-task-btn {
+  padding: 15px 50px;
+  background: linear-gradient(45deg, #ff8a00, #e52e71);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background 0.6s ease-in-out, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.add-task-btn:hover {
+  background: linear-gradient(45deg, #4bbaff, #0011ff);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #ffffff, 0 0 30px #ff8a00;
+}
+
+/* Task List */
+.task-list {
+  list-style: none;
+  padding: 20px;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40px 0;
+  padding: 20px 40px;
+  border-radius: 40px;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.task span {
+  font-size: 20px;
+  font-weight: bold;
+  color: black;
+  margin-top: 0%;
+}
+
+/* deadline counter style */
+.task .deadline {
+  border: none;
+  display: block;
+  font-size: 16px;
+  color: black;
+  margin-top: 5px;
+}
+
+.actions button {
+  margin-left: 20px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  margin-right: 0;
+}
+
+/* done button */
+.actions button:first-child {
+  background: #2196f3;
+  color: white;
+  border-radius: 24px;
+  padding: 10px 12px;
+  transition: all 0.3s ease-in-out;
+}
+.actions button:first-child:hover{
+  background: linear-gradient(45deg,#1500ff, #00fff7);
+  box-shadow: 0 0 15px #1500ff, 0 0 30px #00fff7;
+  border: none;
+  transform: scale(1.01);
+}
+
+/* delete button */
+.actions button:last-child {
+  background: red;
+  border-radius: 24px;
+  padding: 10px 12px;
+  color: white;
+  transition: all 0.3s ease-in-out;
+}
+.actions button:last-child:hover{
+  /*background: linear-gradient(45deg,#e52e71, #ff8a00);*/
+  background-color: red;
+  box-shadow: 0 0 15px #e52e71;
+  border: none;
+  transform: scale(1.01);
+}
+
+.completed {
+  color: green;
+  font-weight: bold;
+}
+
+/* Glow effects */
+.task.urgent {
+  background: linear-gradient(45deg,#e52e71, #ff8a00);
+  border: none;
+  box-shadow: 0 0 15px red, 0 0 30px orange;
+}
+
+.task.relaxed {
+  background: linear-gradient(45deg, #00ff0d, #0baa0d);
+  border: none;
+  box-shadow: 0 0 15px #00ff99, 0 0 30px rgb(0, 255, 30);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  font-size: 20px;
+  margin-bottom: 20px;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  backdrop-filter: blur(10px); 
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px 60px;
+  border-radius: 15px;
+  width: 320px;
+  text-align: center;
+  color: black;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgb(255, 255, 255);
+}
+
+/* Inputs */
+.modal-content input {
+  width: 80%;
+  margin: 10px 0;
+  padding: 15px 30px;
+  border-radius: 20px;
+  border: 2px solid rgb(58, 0, 183, 0.6);
+  color: white;
+  font-size: 16px;
+  font-family: 'Courier New', Courier, monospace;
+  background: linear-gradient(120deg, rgb(12, 16, 224), rgb(80, 199, 242));
+  outline: none;
+  margin-bottom: 30px;
+}
+.modal-content ::placeholder{
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Date-Time Scroller Wheel */
+.datetime-picker {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, rgba(48,25,52,0.9), rgba(75,0,130,0.7));
+  color: white;
+  padding: 15px 30px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* Modal Buttons */
+.modal-buttons button {
+  margin: 8px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.submit-btn {
+  background: linear-gradient(45deg, #00ff0d, #0baa0d);
+  color: black;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+.submit-btn:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 0 15px #00ff0d, 0 0 30px #0baa0d;
+}
+
+.cancel-btn {
+  background: linear-gradient(45deg, #e52e71, #ff8a00);
+  font-weight: bold;
+  transition: all 0.3s ease;
+  color: white;
+}
+.cancel-btn:hover{
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 0 15px #e52e71, 0 0 30px #ff8a00;
+}
+
+/* Animations */
+.fireworks {
+  animation: fireworksAnim 1.5s forwards;
+}
+@keyframes fireworksAnim {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3) rotate(10deg); box-shadow: 0 0 20px yellow, 0 0 40px red; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.shatter {
+  animation: shatterAnim 0.8s forwards;
+}
+@keyframes shatterAnim {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0) rotate(720deg); opacity: 0; }
+}
+
+/* ✅ Endless Scrolling Text */
+.scrolling-text {
+  display: block;
+  max-width: 300px;          /* width of the task bubble */
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+.scrolling-text .inner {
+  display: inline-block;
+  padding-left: 100%;         /* start off-screen to the right */
+  animation: scrollLoop 12s linear infinite;
+}
+@keyframes scrollLoop {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+.scrolling-text:hover .inner {
+  animation-play-state: paused;
+}
